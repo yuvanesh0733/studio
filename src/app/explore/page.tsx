@@ -5,7 +5,7 @@ import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { allChannels as initialAllChannels, users, initialJoinedChannelIds } from '@/lib/data';
+import { allChannels as initialAllChannels, users, initialJoinedChannelIds as initialJoinedIds } from '@/lib/data';
 import { MainLayout } from '@/components/main-layout';
 import type { Channel } from '@/types';
 import { Hash, Users } from 'lucide-react';
@@ -13,7 +13,7 @@ import { Hash, Users } from 'lucide-react';
 export default function ExplorePage() {
   const router = useRouter();
   const [allChannels, setAllChannels] = React.useState<Channel[]>(initialAllChannels);
-  const [joinedChannelIds, setJoinedChannelIds] = React.useState<Set<string>>(new Set(initialJoinedChannelIds));
+  const [joinedChannelIds, setJoinedChannelIds] = React.useState<Set<string>>(new Set(initialJoinedIds));
   const currentUser = users[0];
 
   const handleJoinChannel = (channelId: string) => {
@@ -21,6 +21,10 @@ export default function ExplorePage() {
     // For now, we update the local state.
     const updatedIds = new Set(joinedChannelIds).add(channelId);
     setJoinedChannelIds(updatedIds);
+
+    // This is a stand-in for a global state update.
+    // We update the constant directly for this demo.
+    initialJoinedIds.push(channelId);
 
     // Also add the user to the channel's member list
     setAllChannels(prevChannels => 

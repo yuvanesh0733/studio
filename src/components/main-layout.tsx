@@ -16,7 +16,7 @@ import {
   SidebarFooter,
   SidebarMenu,
 } from "@/components/ui/sidebar";
-import { allChannels as initialAllChannels, users, initialJoinedChannelIds } from "@/lib/data";
+import { allChannels as initialAllChannels, dms as initialDms, users, initialJoinedChannelIds as initialJoinedIds } from "@/lib/data";
 import type { Channel, User } from "@/types";
 import { MessageCircle, Hash, UserPlus, Sun, Moon, Home as HomeIcon, Settings, Compass } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
@@ -25,8 +25,8 @@ import { Button } from "./ui/button";
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const [allChannels, setAllChannels] = React.useState<Channel[]>(initialAllChannels);
-  const [joinedChannelIds, setJoinedChannelIds] = React.useState<Set<string>>(new Set(initialJoinedChannelIds));
-  const [dms, setDms] = React.useState<Channel[]>([]);
+  const [joinedChannelIds, setJoinedChannelIds] = React.useState<Set<string>>(new Set(initialJoinedIds));
+  const [dms, setDms] = React.useState<Channel[]>(initialDms);
   const [isAddFriendDialogOpen, setIsAddFriendDialogOpen] = React.useState(false);
   const [theme, setTheme] = React.useState('light');
   const [currentUser, setCurrentUser] = React.useState<User>(users[0]);
@@ -93,9 +93,6 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
     setIsAddFriendDialogOpen(false);
   }
   
-  const isChatPage = pathname.startsWith('/chat');
-  const isExplorePage = pathname.startsWith('/explore');
-
   return (
     <>
     <SidebarProvider defaultOpen>
@@ -122,7 +119,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                    <SidebarMenuButton asChild isActive={isChatPage}>
+                    <SidebarMenuButton asChild isActive={pathname.startsWith('/chat')}>
                         <Link href="/chat">
                              <MessageCircle className="size-4" />
                             <span>Chat</span>
@@ -130,7 +127,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                    <SidebarMenuButton asChild isActive={isExplorePage}>
+                    <SidebarMenuButton asChild isActive={pathname.startsWith('/explore')}>
                         <Link href="/explore">
                             <Compass className="size-4" />
                             <span>Explore</span>
@@ -147,7 +144,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                 </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
-           {isChatPage && (
+           
             <>
                 <SidebarGroup>
                     <SidebarGroupAction asChild>
@@ -198,7 +195,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                     </SidebarMenu>
                 </SidebarGroup>
             </>
-           )}
+           
         </SidebarContent>
         <SidebarFooter>
             <div className="flex items-center justify-between p-2">
