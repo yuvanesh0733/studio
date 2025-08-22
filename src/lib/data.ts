@@ -7,6 +7,7 @@ export const users: User[] = [
   { id: 'user-3', name: 'Charlie', avatar: '/avatars/03.png', online: true },
   { id: 'user-4', name: 'David', avatar: '/avatars/04.png', online: true },
   { id: 'user-5', name: 'Eve', avatar: '/avatars/05.png', online: false },
+  { id: 'user-6', name: 'Frank', avatar: '/avatars/06.png', online: true },
 ];
 
 const messages: Message[] = [
@@ -18,14 +19,23 @@ const messages: Message[] = [
   { id: 'msg-6', channelId: 'dm-1', author: users[1], content: 'Sure, what\'s up?', timestamp: '2:01 PM' },
   { id: 'msg-7', channelId: 'ch-1', author: users[3], content: 'This is an important announcement, we need to finalize the Q3 report by this Friday. Please submit your sections ASAP.', timestamp: '10:05 AM' },
   { id: 'msg-8', channelId: 'ch-2', author: users[4], content: 'I love the new color palette, it feels so fresh and modern!', timestamp: '11:35 AM' },
+  { id: 'msg-9', channelId: 'ch-4', author: users[5], content: 'Just dropped some study notes for the upcoming mid-term in here!', timestamp: 'Yesterday' },
+  { id: 'msg-10', channelId: 'ch-5', author: users[2], content: 'Anyone up for a game of chess?', timestamp: '3:00 PM' },
 ];
 
-export const channels: Channel[] = [
-  { id: 'ch-1', name: 'general', type: 'channel', messages: messages.filter(m => m.channelId === 'ch-1'), members: users },
-  { id: 'ch-2', name: 'design', type: 'channel', messages: messages.filter(m => m.channelId === 'ch-2'), members: [users[0], users[2], users[4]] },
-  { id: 'ch-3', name: 'planning', type: 'channel', messages: messages.filter(m => m.channelId === 'ch-3'), members: [users[1], users[3]] },
+export const allChannels: Channel[] = [
+  { id: 'ch-1', name: 'general', description: 'General announcements and discussions', type: 'channel', messages: messages.filter(m => m.channelId === 'ch-1'), members: [users[0], users[1], users[3]] },
+  { id: 'ch-2', name: 'design', description: 'All things design, from mockups to final assets', type: 'channel', messages: messages.filter(m => m.channelId === 'ch-2'), members: [users[0], users[2], users[4]] },
+  { id: 'ch-3', name: 'planning', description: 'Planning for upcoming events and projects', type: 'channel', messages: messages.filter(m => m.channelId === 'ch-3'), members: [users[1], users[3]] },
+  { id: 'ch-4', name: 'study-group', description: 'Collaborate on assignments and study for exams', type: 'channel', messages: messages.filter(m => m.channelId === 'ch-4'), members: [users[5]]},
+  { id: 'ch-5', name: 'random', description: 'For all your off-topic chatter', type: 'channel', messages: messages.filter(m => m.channelId === 'ch-5'), members: [users[2]] },
+  { id: 'ch-6', name: 'project-apollo', description: 'Dedicated channel for Project Apollo', type: 'channel', messages: [], members: [] },
 ];
 
+// Assuming the current user (Alice) has already joined these channels
+export const initialJoinedChannelIds: string[] = ['ch-1', 'ch-2'];
+
+// This is kept for the existing DM functionality
 export const dms: Channel[] = [
   { id: 'dm-1', name: 'Bob', type: 'dm', messages: messages.filter(m => m.channelId === 'dm-1'), members: [users[0], users[1]] },
   { id: 'dm-2', name: 'Charlie', type: 'dm', messages: [], members: [users[0], users[2]] },

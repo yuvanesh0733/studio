@@ -10,7 +10,6 @@ import {
   SidebarHeader,
   SidebarContent,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
@@ -18,19 +17,22 @@ import {
   SidebarFooter,
   SidebarInset,
 } from "@/components/ui/sidebar";
-import { channels as initialChannels, dms as initialDms, users } from "@/lib/data";
+import { allChannels as initialAllChannels, users, initialJoinedChannelIds } from "@/lib/data";
 import type { Channel, User } from "@/types";
-import { MessageCircle, Hash, UserPlus, Sun, Moon, Home as HomeIcon, Settings } from "lucide-react";
+import { MessageCircle, Hash, UserPlus, Sun, Moon, Home as HomeIcon, Settings, Compass } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
 import { AddFriendDialog } from "./add-friend-dialog";
 import { Button } from "./ui/button";
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
-  const [channels, setChannels] = React.useState<Channel[]>(initialChannels);
-  const [dms, setDms] = React.useState<Channel[]>(initialDms);
+  const [allChannels, setAllChannels] = React.useState<Channel[]>(initialAllChannels);
+  const [joinedChannelIds, setJoinedChannelIds] = React.useState<Set<string>>(new Set(initialJoinedChannelIds));
+  const [dms, setDms] = React.useState<Channel[]>([]);
   const [isAddFriendDialogOpen, setIsAddFriendDialogOpen] = React.useState(false);
   const [theme, setTheme] = React.useState('light');
   const pathname = usePathname();
+
+  const joinedChannels = allChannels.filter(ch => joinedChannelIds.has(ch.id));
 
   React.useEffect(() => {
     const root = window.document.documentElement;
@@ -70,6 +72,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   }
   
   const isChatPage = pathname.startsWith('/chat');
+  const isExplorePage = pathname.startsWith('/explore');
 
   return (
     <>
@@ -104,6 +107,14 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton asChild isActive={isExplorePage}>
+                        <Link href="/explore">
+                            <Compass className="size-4" />
+                            <span>Explore</span>
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
                  <SidebarMenuItem>
                     <SidebarMenuButton asChild isActive={pathname.startsWith('/settings')}>
                         <Link href="/settings">
@@ -117,9 +128,13 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
            {isChatPage && (
             <>
                 <SidebarGroup>
-                    <SidebarGroupLabel>Channels</SidebarGroupLabel>
+                    <SidebarGroupAction asChild>
+                         <Link href="/explore">
+                            <Compass />
+                        </Link>
+                    </SidebarGroupAction>
                     <SidebarMenu>
-                    {channels.map((channel) => (
+                    {joinedChannels.map((channel) => (
                         <SidebarMenuItem key={channel.id}>
                         <SidebarMenuButton asChild isActive={pathname === `/chat/${channel.id}`}>
                             <Link href={`/chat/${channel.id}`}>
@@ -132,7 +147,6 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                     </SidebarMenu>
                 </SidebarGroup>
                 <SidebarGroup>
-                    <SidebarGroupLabel>Direct Messages</SidebarGroupLabel>
                     <SidebarGroupAction asChild>
                         <button onClick={() => setIsAddFriendDialogOpen(true)}>
                             <UserPlus />

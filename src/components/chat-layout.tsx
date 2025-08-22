@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { channels as initialChannels, dms as initialDms, users } from "@/lib/data";
+import { allChannels as initialAllChannels, dms as initialDms, users, initialJoinedChannelIds } from "@/lib/data";
 import type { Channel, Message, User, Attachment } from "@/types";
 import { ChatHeader } from "./chat-header";
 import { MessageList } from "./message-list";
@@ -12,13 +12,13 @@ import { useParams } from 'next/navigation'
 
 
 export function ChatLayout() {
-  const [channels, setChannels] = React.useState<Channel[]>(initialChannels);
+  const [channels, setChannels] = React.useState<Channel[]>(initialAllChannels.filter(c => initialJoinedChannelIds.includes(c.id)));
   const [dms, setDms] = React.useState<Channel[]>(initialDms);
   const params = useParams();
   const channelId = params.channelId as string;
 
-  const allChannels = [...channels, ...dms];
-  const selectedChannel = allChannels.find(ch => ch.id === channelId);
+  const allUserChannels = [...channels, ...dms];
+  const selectedChannel = allUserChannels.find(ch => ch.id === channelId);
 
   const currentUser = users[0];
 

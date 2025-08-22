@@ -26,6 +26,7 @@ export type Message = {
 export type Channel = {
   id:string;
   name: string;
+  description?: string;
   type: 'channel' | 'dm';
   members?: User[];
   messages: Message[];
