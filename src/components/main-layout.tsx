@@ -10,12 +10,12 @@ import {
   SidebarHeader,
   SidebarContent,
   SidebarGroup,
-  SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarGroupAction,
   SidebarFooter,
   SidebarInset,
+  SidebarMenu,
 } from "@/components/ui/sidebar";
 import { allChannels as initialAllChannels, users, initialJoinedChannelIds } from "@/lib/data";
 import type { Channel, User } from "@/types";
@@ -84,7 +84,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                 <div className="flex items-center justify-center size-8 rounded-lg bg-primary text-primary-foreground">
                     <MessageCircle className="size-5" />
                 </div>
-                <span className="text-lg font-semibold">ThreadVerse</span>
+                <span className="text-lg font-semibold">Doodle</span>
             </Link>
           </div>
         </SidebarHeader>
