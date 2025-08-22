@@ -70,7 +70,7 @@ export default function PostPage() {
             <CardHeader>
               <div className="flex items-center gap-3">
                 <Avatar>
-                  <AvatarImage src={`https://i.pravatar.cc/40?u=${post.author.id}`} alt={post.author.name} data-ai-hint="avatar" />
+                  <AvatarImage src={post.author.avatar} alt={post.author.name} data-ai-hint="avatar" />
                   <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
@@ -121,7 +121,7 @@ export default function PostPage() {
               <Card key={comment.id}>
                 <CardContent className="p-4 flex gap-3">
                    <Avatar className="h-8 w-8">
-                        <AvatarImage src={`https://i.pravatar.cc/40?u=${comment.author.id}`} alt={comment.author.name} data-ai-hint="avatar" />
+                        <AvatarImage src={comment.author.avatar} alt={comment.author.name} data-ai-hint="avatar" />
                         <AvatarFallback>{comment.author.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <div>

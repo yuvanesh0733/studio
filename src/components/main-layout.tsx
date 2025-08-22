@@ -14,7 +14,6 @@ import {
   SidebarMenuButton,
   SidebarGroupAction,
   SidebarFooter,
-  SidebarInset,
   SidebarMenu,
 } from "@/components/ui/sidebar";
 import { allChannels as initialAllChannels, users, initialJoinedChannelIds } from "@/lib/data";
@@ -33,6 +32,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   const joinedChannels = allChannels.filter(ch => joinedChannelIds.has(ch.id));
+  const currentUser = users[0]; // In a real app, you'd get this from context/auth state.
 
   React.useEffect(() => {
     const root = window.document.documentElement;
@@ -45,7 +45,13 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
         root.style.setProperty('--primary', primaryColor);
     }
 
-  }, []);
+    // Load persisted avatar
+    const storedAvatar = localStorage.getItem(`user-avatar-${currentUser.id}`);
+    if (storedAvatar) {
+      currentUser.avatar = storedAvatar;
+    }
+
+  }, [currentUser]);
 
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
@@ -53,8 +59,6 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
     localStorage.setItem('theme', newTheme);
     document.documentElement.classList.toggle('dark', newTheme === 'dark');
   };
-
-  const currentUser = users[0];
   
   const handleAddFriend = (user: User) => {
     const existingDm = dms.find(dm => dm.members?.some(member => member.id === user.id));
@@ -160,7 +164,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                                 <div className="relative">
                                 <Avatar className="size-6">
                                     <AvatarImage
-                                    src={`https://i.pravatar.cc/40?u=${dm.members?.[1].id}`}
+                                    src={dm.members?.[1].avatar}
                                     alt={dm.members?.[1].name}
                                     data-ai-hint="avatar"
                                     />
@@ -182,7 +186,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             <div className="flex items-center justify-between p-2">
                 <div className="flex items-center gap-2">
                 <Avatar className="size-8">
-                    <AvatarImage src={`https://i.pravatar.cc/40?u=${currentUser.id}`} alt={currentUser.name} data-ai-hint="avatar"/>
+                    <AvatarImage src={currentUser.avatar} alt={currentUser.name} data-ai-hint="avatar"/>
                     <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <span className="font-semibold text-sm">{currentUser.name}</span>
@@ -195,9 +199,9 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             </div>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset className="flex flex-col max-h-screen">
+      <main className="flex flex-col max-h-screen flex-1">
        {children}
-      </SidebarInset>
+      </main>
     </SidebarProvider>
     <AddFriendDialog 
         open={isAddFriendDialogOpen} 

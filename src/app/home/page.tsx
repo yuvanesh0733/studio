@@ -46,7 +46,7 @@ function PostCard({ post, onLike }: { post: Post, onLike: (postId: string) => vo
       <CardHeader>
         <div className="flex items-center gap-3">
           <Avatar>
-            <AvatarImage src={`https://i.pravatar.cc/40?u=${post.author.id}`} alt={post.author.name} data-ai-hint="avatar" />
+            <AvatarImage src={post.author.avatar} alt={post.author.name} data-ai-hint="avatar" />
             <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div>

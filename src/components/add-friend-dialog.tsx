@@ -63,7 +63,7 @@ export function AddFriendDialog({
               {filteredUsers.map((user) => (
                 <div key={user.id} className="flex items-center gap-4">
                   <Avatar>
-                    <AvatarImage src={`https://i.pravatar.cc/40?u=${user.id}`} alt={user.name} data-ai-hint="avatar"/>
+                    <AvatarImage src={user.avatar} alt={user.name} data-ai-hint="avatar"/>
                     <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div className="flex-1">

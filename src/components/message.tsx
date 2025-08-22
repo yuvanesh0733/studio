@@ -64,7 +64,7 @@ export function Message({ message, isCurrentUser, isFirstInGroup }: MessageProps
       {isFirstInGroup && (
          <div className="relative">
          <Avatar className="size-8">
-           <AvatarImage src={`https://i.pravatar.cc/40?u=${author.id}`} alt={author.name} data-ai-hint="avatar" />
+           <AvatarImage src={author.avatar} alt={author.name} data-ai-hint="avatar" />
            <AvatarFallback>{author.name.charAt(0)}</AvatarFallback>
          </Avatar>
          {author.online && <div className={cn("absolute bottom-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2", isCurrentUser ? "left-0 border-card" : "right-0 border-card")} />}
