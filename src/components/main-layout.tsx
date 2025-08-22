@@ -11,6 +11,7 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupLabel,
+  SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarGroupAction,
