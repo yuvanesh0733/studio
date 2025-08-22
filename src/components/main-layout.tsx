@@ -29,12 +29,32 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   const [dms, setDms] = React.useState<Channel[]>([]);
   const [isAddFriendDialogOpen, setIsAddFriendDialogOpen] = React.useState(false);
   const [theme, setTheme] = React.useState('light');
+  const [currentUser, setCurrentUser] = React.useState<User>(users[0]);
   const pathname = usePathname();
-
+  
   const joinedChannels = allChannels.filter(ch => joinedChannelIds.has(ch.id));
-  const currentUser = users[0]; // In a real app, you'd get this from context/auth state.
 
   React.useEffect(() => {
+    const fetchUserData = () => {
+      // In a real app, this would be a proper user management system.
+      // For this demo, we'll use localStorage to persist user details.
+      const baseUser = users[0];
+      const storedName = localStorage.getItem(`user-name-${baseUser.id}`) || baseUser.name;
+      const storedAvatar = localStorage.getItem(`user-avatar-${baseUser.id}`) || baseUser.avatar;
+
+      setCurrentUser({
+        ...baseUser,
+        name: storedName,
+        avatar: storedAvatar,
+      });
+    };
+
+    fetchUserData();
+    
+    // Listen for storage changes to update user info across tabs or from settings page
+    window.addEventListener('storage', fetchUserData);
+    
+    // Theme setup
     const root = window.document.documentElement;
     const storedTheme = localStorage.getItem('theme') || 'light';
     setTheme(storedTheme);
@@ -44,14 +64,12 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
     if (primaryColor) {
         root.style.setProperty('--primary', primaryColor);
     }
-
-    // Load persisted avatar
-    const storedAvatar = localStorage.getItem(`user-avatar-${currentUser.id}`);
-    if (storedAvatar) {
-      currentUser.avatar = storedAvatar;
+    
+    return () => {
+      window.removeEventListener('storage', fetchUserData);
     }
 
-  }, [currentUser]);
+  }, []);
 
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';

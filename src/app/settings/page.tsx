@@ -11,6 +11,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
 import { users } from '@/lib/data';
 import type { User } from '@/types';
+import { Upload } from 'lucide-react';
 
 export default function SettingsPage() {
   const { toast } = useToast();
@@ -19,6 +20,7 @@ export default function SettingsPage() {
   const [name, setName] = React.useState('');
   const [avatarUrl, setAvatarUrl] = React.useState('');
   const [primaryColor, setPrimaryColor] = React.useState('');
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   React.useEffect(() => {
      // This is a stand-in for fetching user data.
@@ -27,10 +29,8 @@ export default function SettingsPage() {
     setName(user.name);
     
     // In a real app, avatar would be part of the user object.
-    // For now, we'll manage it separately to demonstrate the feature.
-    const storedAvatar = localStorage.getItem(`user-avatar-${user.id}`) || `https://i.pravatar.cc/150?u=${user.id}`;
+    const storedAvatar = localStorage.getItem(`user-avatar-${user.id}`) || user.avatar;
     setAvatarUrl(storedAvatar);
-    user.avatar = storedAvatar; // Update in-memory user object
 
     const storedColor = localStorage.getItem('theme-primary-color') || '240 60% 95%';
     setPrimaryColor(storedColor);
@@ -39,20 +39,42 @@ export default function SettingsPage() {
   const handleProfileSave = () => {
     if (!currentUser) return;
     
-    // Update local state and data store
-    users[0].name = name;
-    users[0].avatar = avatarUrl;
+    // In a real app, this would be a database call.
+    const userToUpdate = users.find(u => u.id === currentUser.id);
+    if (userToUpdate) {
+        userToUpdate.name = name;
+        userToUpdate.avatar = avatarUrl;
+    }
 
     // Persist in localStorage for this demo
     localStorage.setItem(`user-avatar-${currentUser.id}`, avatarUrl);
+    localStorage.setItem(`user-name-${currentUser.id}`, name);
     
     toast({
       title: "Profile Updated",
-      description: "Your changes have been saved successfully.",
+      description: "Your changes have been saved successfully. They will be visible across the app.",
     });
 
-    // Force a re-render of components that use this data by reloading
-    window.location.reload();
+    // This is a trick to force a re-render of the parent layout
+    // to reflect name/avatar changes in the sidebar.
+    window.dispatchEvent(new Event('storage'));
+  };
+  
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAvatarUrl(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    } else {
+        toast({
+            variant: 'destructive',
+            title: 'Invalid File',
+            description: 'Please select a valid image file.',
+        });
+    }
   };
 
   const handleThemeSave = () => {
@@ -89,16 +111,30 @@ export default function SettingsPage() {
                     <CardDescription>Update your name and profile picture.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                    <div className="flex items-center gap-4">
-                        <Avatar className="h-16 w-16">
+                    <div className="flex items-center gap-6">
+                        <Avatar className="h-20 w-20">
                             <AvatarImage src={avatarUrl} alt={name} data-ai-hint="avatar" />
                             <AvatarFallback>{name.charAt(0)}</AvatarFallback>
                         </Avatar>
-                        <div className="space-y-2 flex-1">
-                            <Label htmlFor="avatar-url">Avatar URL</Label>
+                        <div className="flex-1">
+                             <Label>Avatar</Label>
+                             <div className="flex items-center gap-2 mt-2">
+                                <Button variant="outline" onClick={() => fileInputRef.current?.click()}>
+                                    <Upload className="mr-2" />
+                                    Upload Image
+                                </Button>
+                                <input 
+                                    type="file" 
+                                    ref={fileInputRef} 
+                                    className="hidden" 
+                                    accept="image/*"
+                                    onChange={handleFileChange}
+                                />
+                                <p className="text-sm text-muted-foreground">Or paste a URL below.</p>
+                            </div>
                             <Input 
-                                id="avatar-url"
-                                value={avatarUrl}
+                                className="mt-2"
+                                value={avatarUrl.startsWith('data:') ? '' : avatarUrl}
                                 onChange={(e) => setAvatarUrl(e.target.value)}
                                 placeholder="https://example.com/avatar.png"
                             />
