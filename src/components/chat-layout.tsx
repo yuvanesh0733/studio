@@ -72,7 +72,7 @@ export function ChatLayout() {
             <div className="flex items-center justify-center size-8 rounded-lg bg-primary">
               <MessageCircle className="size-5 text-primary-foreground" />
             </div>
-            <span className="text-lg font-semibold">ThreadVerse</span>
+            <span className="text-lg font-semibold">Doodle</span>
           </div>
         </SidebarHeader>
         <SidebarContent className="p-0">

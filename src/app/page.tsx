@@ -1,6 +1,6 @@
 
-import { ChatLayout } from "@/components/chat-layout";
+import { AuthForm } from "@/components/auth-form";
 
 export default function Home() {
-  return <ChatLayout />;
+  return <AuthForm type="login" />;
 }
