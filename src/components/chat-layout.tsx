@@ -16,15 +16,17 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarGroupAction,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
 import { channels as initialChannels, dms as initialDms, users } from "@/lib/data";
 import type { Channel, Message, User } from "@/types";
-import { MessageCircle, Hash, UserPlus } from "lucide-react";
+import { MessageCircle, Hash, UserPlus, Sun, Moon } from "lucide-react";
 import { ChatHeader } from "./chat-header";
 import { MessageList } from "./message-list";
 import { MessageInput } from "./message-input";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
 import { AddFriendDialog } from "./add-friend-dialog";
+import { Button } from "./ui/button";
 
 export function ChatLayout() {
   const [channels, setChannels] = React.useState<Channel[]>(initialChannels);
@@ -33,6 +35,13 @@ export function ChatLayout() {
     channels[0]
   );
   const [isAddFriendDialogOpen, setIsAddFriendDialogOpen] = React.useState(false);
+  const [theme, setTheme] = React.useState('light');
+
+  const toggleTheme = () => {
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+    document.documentElement.classList.toggle('dark', newTheme === 'dark');
+  };
 
   const currentUser = users[0];
 
@@ -146,6 +155,22 @@ export function ChatLayout() {
             </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
+        <SidebarFooter>
+            <div className="flex items-center justify-between p-2">
+                <div className="flex items-center gap-2">
+                <Avatar className="size-8">
+                    <AvatarImage src={`https://i.pravatar.cc/40?u=${currentUser.id}`} alt={currentUser.name} data-ai-hint="avatar"/>
+                    <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span className="font-semibold text-sm">{currentUser.name}</span>
+                </div>
+                <Button variant="ghost" size="icon" onClick={toggleTheme} className="text-muted-foreground hover:text-foreground">
+                    <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                    <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                    <span className="sr-only">Toggle theme</span>
+                </Button>
+            </div>
+        </SidebarFooter>
       </Sidebar>
       <SidebarInset className="flex flex-col max-h-screen">
         {selectedChannel ? (
