@@ -39,10 +39,10 @@ export function Message({ message, isCurrentUser, isFirstInGroup }: MessageProps
         )}
         <div
           className={cn(
-            "p-3 rounded-lg max-w-md lg:max-w-lg",
+            "p-3 rounded-lg max-w-md lg:max-w-lg shadow-md",
             isCurrentUser
               ? "bg-primary text-primary-foreground rounded-br-none"
-              : "bg-secondary rounded-bl-none"
+              : "bg-card rounded-bl-none"
           )}
         >
           <p className="text-sm" dangerouslySetInnerHTML={{__html: parseMarkdownToHTML(content)}}></p>

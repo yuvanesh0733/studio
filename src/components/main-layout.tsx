@@ -11,7 +11,6 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarGroupAction,
@@ -81,7 +80,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                 <div className="flex items-center justify-center size-8 rounded-lg bg-primary text-primary-foreground">
                     <MessageCircle className="size-5" />
                 </div>
-                <span className="text-lg font-semibold">Doodle</span>
+                <span className="text-lg font-semibold">ThreadVerse</span>
             </Link>
           </div>
         </SidebarHeader>
