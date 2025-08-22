@@ -16,6 +16,7 @@ import {
   SidebarMenuButton,
   SidebarGroupAction,
   SidebarFooter,
+  SidebarInset,
 } from "@/components/ui/sidebar";
 import { channels as initialChannels, dms as initialDms, users } from "@/lib/data";
 import type { Channel, User } from "@/types";
