@@ -1,6 +1,15 @@
 
-import { AuthForm } from "@/components/auth-form";
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 export default function Home() {
-  return <AuthForm type="login" />;
+  const router = useRouter();
+
+  useEffect(() => {
+    router.replace('/login');
+  }, [router]);
+
+  return null;
 }

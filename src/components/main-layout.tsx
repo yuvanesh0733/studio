@@ -1,0 +1,174 @@
+
+"use client";
+
+import * as React from "react";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarInset,
+  SidebarGroup,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarGroupAction,
+  SidebarFooter,
+} from "@/components/ui/sidebar";
+import { channels as initialChannels, dms as initialDms, users } from "@/lib/data";
+import type { Channel, User } from "@/types";
+import { MessageCircle, Hash, UserPlus, Sun, Moon, Home as HomeIcon } from "lucide-react";
+import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
+import { AddFriendDialog } from "./add-friend-dialog";
+import { Button } from "./ui/button";
+
+export function MainLayout({ children }: { children: React.ReactNode }) {
+  const [channels, setChannels] = React.useState<Channel[]>(initialChannels);
+  const [dms, setDms] = React.useState<Channel[]>(initialDms);
+  const [isAddFriendDialogOpen, setIsAddFriendDialogOpen] = React.useState(false);
+  const [theme, setTheme] = React.useState('light');
+  const pathname = usePathname();
+
+  const toggleTheme = () => {
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+    document.documentElement.classList.toggle('dark', newTheme === 'dark');
+  };
+
+  const currentUser = users[0];
+  
+  const handleAddFriend = (user: User) => {
+    const existingDm = dms.find(dm => dm.members?.some(member => member.id === user.id));
+    if (!existingDm) {
+      const newDm: Channel = {
+        id: `dm-${Date.now()}`,
+        name: user.name,
+        type: 'dm',
+        messages: [],
+        members: [currentUser, user]
+      };
+      setDms(prevDms => [...prevDms, newDm]);
+    }
+    setIsAddFriendDialogOpen(false);
+  }
+  
+  const isChatPage = pathname.startsWith('/chat');
+
+  return (
+    <>
+    <SidebarProvider defaultOpen>
+      <Sidebar>
+        <SidebarHeader>
+          <div className="flex items-center gap-2 p-2">
+             <Link href="/home" className="flex items-center gap-2">
+                <div className="flex items-center justify-center size-8 rounded-lg bg-primary text-primary-foreground">
+                    <MessageCircle className="size-5" />
+                </div>
+                <span className="text-lg font-semibold">Doodle</span>
+            </Link>
+          </div>
+        </SidebarHeader>
+        <SidebarContent className="p-0">
+          <SidebarGroup>
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton asChild isActive={pathname.startsWith('/home')}>
+                        <Link href="/home">
+                            <HomeIcon className="size-4" />
+                            <span>Home</span>
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton asChild isActive={isChatPage}>
+                        <Link href="/chat">
+                             <MessageCircle className="size-4" />
+                            <span>Chat</span>
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+           {isChatPage && (
+            <>
+                <SidebarGroup>
+                    <SidebarGroupLabel>Channels</SidebarGroupLabel>
+                    <SidebarMenu>
+                    {channels.map((channel) => (
+                        <SidebarMenuItem key={channel.id}>
+                        <SidebarMenuButton asChild isActive={pathname === `/chat/${channel.id}`}>
+                            <Link href={`/chat/${channel.id}`}>
+                                <Hash className="size-4" />
+                                <span>{channel.name}</span>
+                            </Link>
+                        </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    ))}
+                    </SidebarMenu>
+                </SidebarGroup>
+                <SidebarGroup>
+                    <SidebarGroupLabel>Direct Messages</SidebarGroupLabel>
+                    <SidebarGroupAction asChild>
+                        <button onClick={() => setIsAddFriendDialogOpen(true)}>
+                            <UserPlus />
+                        </button>
+                    </SidebarGroupAction>
+                    <SidebarMenu>
+                    {dms.map((dm) => (
+                        <SidebarMenuItem key={dm.id}>
+                        <SidebarMenuButton asChild isActive={pathname === `/chat/${dm.id}`}>
+                           <Link href={`/chat/${dm.id}`}>
+                                <div className="relative">
+                                <Avatar className="size-6">
+                                    <AvatarImage
+                                    src={`https://i.pravatar.cc/40?u=${dm.members?.[1].id}`}
+                                    alt={dm.members?.[1].name}
+                                    data-ai-hint="avatar"
+                                    />
+                                    <AvatarFallback>{dm.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                {dm.members?.[1].online && <div className="absolute bottom-0 right-0 w-2 h-2 bg-green-500 rounded-full border-2 border-background" />}
+                                </div>
+                                <span>{dm.name}</span>
+                           </Link>
+                        </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    ))}
+                    </SidebarMenu>
+                </SidebarGroup>
+            </>
+           )}
+        </SidebarContent>
+        <SidebarFooter>
+            <div className="flex items-center justify-between p-2">
+                <div className="flex items-center gap-2">
+                <Avatar className="size-8">
+                    <AvatarImage src={`https://i.pravatar.cc/40?u=${currentUser.id}`} alt={currentUser.name} data-ai-hint="avatar"/>
+                    <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span className="font-semibold text-sm">{currentUser.name}</span>
+                </div>
+                <Button variant="ghost" size="icon" onClick={toggleTheme} className="text-muted-foreground hover:text-foreground">
+                    <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                    <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                    <span className="sr-only">Toggle theme</span>
+                </Button>
+            </div>
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset className="flex flex-col max-h-screen">
+       {children}
+      </SidebarInset>
+    </SidebarProvider>
+    <AddFriendDialog 
+        open={isAddFriendDialogOpen} 
+        onOpenChange={setIsAddFriendDialogOpen}
+        currentUser={currentUser}
+        onAddFriend={handleAddFriend}
+        existingDms={dms}
+    />
+    </>
+  );
+}

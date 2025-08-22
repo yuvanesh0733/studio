@@ -22,3 +22,13 @@ export type Channel = {
   members?: User[];
   messages: Message[];
 };
+
+export type Post = {
+  id: string;
+  author: User;
+  title: string;
+  content: string;
+  timestamp: string;
+  likes: number;
+  comments: number;
+}

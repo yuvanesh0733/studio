@@ -1,5 +1,5 @@
 
-import type { User, Channel, Message } from '@/types';
+import type { User, Channel, Message, Post } from '@/types';
 
 export const users: User[] = [
   { id: 'user-1', name: 'Alice', avatar: '/avatars/01.png', online: true },
@@ -29,4 +29,34 @@ export const channels: Channel[] = [
 export const dms: Channel[] = [
   { id: 'dm-1', name: 'Bob', type: 'dm', messages: messages.filter(m => m.channelId === 'dm-1'), members: [users[0], users[1]] },
   { id: 'dm-2', name: 'Charlie', type: 'dm', messages: [], members: [users[0], users[2]] },
+];
+
+export const posts: Post[] = [
+    {
+      id: 'post-1',
+      author: users[1],
+      title: 'Just discovered an amazing new coffee shop downtown!',
+      content: 'It\'s called "The Daily Grind" and their lattes are out of this world. Highly recommend checking it out if you\'re in the area. Plus, they have free wifi and a great atmosphere for getting work done.',
+      timestamp: '2 days ago',
+      likes: 15,
+      comments: 3,
+    },
+    {
+      id: 'post-2',
+      author: users[3],
+      title: 'Excited to announce I\'m starting a new project!',
+      content: 'I can\'t share too many details yet, but it involves machine learning and creative coding. I\'ll be posting updates here as I go. Wish me luck!',
+      timestamp: '1 day ago',
+      likes: 42,
+      comments: 12,
+    },
+     {
+      id: 'post-3',
+      author: users[0],
+      title: 'Tips for staying productive while working from home?',
+      content: 'I\'m struggling to stay focused with all the distractions. What are your best tips and tricks for creating a productive work-from-home environment? Share your wisdom!',
+      timestamp: '5 hours ago',
+      likes: 28,
+      comments: 7,
+    }
 ];
