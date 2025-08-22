@@ -39,6 +39,17 @@ export type Comment = {
   timestamp: string;
 };
 
+export type PollOption = {
+  id: string;
+  text: string;
+  votes: number;
+};
+
+export type Poll = {
+  question: string;
+  options: PollOption[];
+};
+
 export type Post = {
   id: string;
   author: User;
@@ -47,4 +58,5 @@ export type Post = {
   timestamp: string;
   likes: number;
   comments: Comment[];
+  poll?: Poll;
 }

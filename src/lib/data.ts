@@ -56,6 +56,14 @@ export let posts: Post[] = [
       timestamp: '2 days ago',
       likes: 15,
       comments: [comments[0], comments[1]],
+      poll: {
+        question: 'What is your favorite coffee?',
+        options: [
+          { id: 'opt-1', text: 'Espresso', votes: 7 },
+          { id: 'opt-2', text: 'Cold Brew', votes: 12 },
+          { id: 'opt-3', text: 'Latte', votes: 21 },
+        ],
+      }
     },
     {
       id: 'post-2',

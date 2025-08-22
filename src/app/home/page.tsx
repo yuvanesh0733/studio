@@ -10,6 +10,7 @@ import { Heart, MessageSquare, Plus } from 'lucide-react';
 import { MainLayout } from '@/components/main-layout';
 import type { Post } from '@/types';
 import * as React from 'react';
+import { Poll } from '@/components/poll';
 
 export default function HomePage() {
   const [posts, setPosts] = React.useState<Post[]>(initialPosts);
@@ -17,6 +18,18 @@ export default function HomePage() {
   const handleLike = (postId: string) => {
     setPosts(posts.map(p => p.id === postId ? {...p, likes: p.likes + 1} : p));
   }
+
+  const handleVote = (postId: string, optionId: string) => {
+    setPosts(posts.map(p => {
+        if (p.id === postId && p.poll) {
+            const newOptions = p.poll.options.map(o => 
+                o.id === optionId ? { ...o, votes: o.votes + 1 } : o
+            );
+            return { ...p, poll: { ...p.poll, options: newOptions } };
+        }
+        return p;
+    }));
+  };
 
   return (
     <MainLayout>
@@ -32,7 +45,7 @@ export default function HomePage() {
         </div>
         <div className="space-y-6">
           {posts.map((post) => (
-            <PostCard key={post.id} post={post} onLike={handleLike} />
+            <PostCard key={post.id} post={post} onLike={handleLike} onVote={handleVote} />
           ))}
         </div>
       </div>
@@ -40,7 +53,7 @@ export default function HomePage() {
   );
 }
 
-function PostCard({ post, onLike }: { post: Post, onLike: (postId: string) => void }) {
+function PostCard({ post, onLike, onVote }: { post: Post, onLike: (postId: string) => void, onVote: (postId: string, optionId: string) => void }) {
   return (
     <Card>
       <CardHeader>
@@ -62,7 +75,10 @@ function PostCard({ post, onLike }: { post: Post, onLike: (postId: string) => vo
             {post.content}
           </p>
         </Link>
-        <div className="flex items-center gap-4 text-muted-foreground">
+
+        {post.poll && <Poll poll={post.poll} onVote={(optionId) => onVote(post.id, optionId)} />}
+        
+        <div className="flex items-center gap-4 text-muted-foreground border-t mt-4 pt-4">
           <Button variant="ghost" size="sm" className="flex items-center gap-1" onClick={() => onLike(post.id)}>
             <Heart className="size-4" />
             <span>{post.likes}</span>
