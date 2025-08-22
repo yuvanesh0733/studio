@@ -15,14 +15,16 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarGroupAction,
 } from "@/components/ui/sidebar";
 import { channels as initialChannels, dms as initialDms, users } from "@/lib/data";
 import type { Channel, Message, User } from "@/types";
-import { MessageCircle, Hash } from "lucide-react";
+import { MessageCircle, Hash, UserPlus } from "lucide-react";
 import { ChatHeader } from "./chat-header";
 import { MessageList } from "./message-list";
 import { MessageInput } from "./message-input";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
+import { AddFriendDialog } from "./add-friend-dialog";
 
 export function ChatLayout() {
   const [channels, setChannels] = React.useState<Channel[]>(initialChannels);
@@ -30,6 +32,7 @@ export function ChatLayout() {
   const [selectedChannel, setSelectedChannel] = React.useState<Channel>(
     channels[0]
   );
+  const [isAddFriendDialogOpen, setIsAddFriendDialogOpen] = React.useState(false);
 
   const currentUser = users[0];
 
@@ -60,11 +63,30 @@ export function ChatLayout() {
     
     setSelectedChannel(prev => ({...prev!, messages: [...prev!.messages, newMessage]}));
   };
+  
+  const handleAddFriend = (user: User) => {
+    const existingDm = dms.find(dm => dm.members?.some(member => member.id === user.id));
+    if (existingDm) {
+      setSelectedChannel(existingDm);
+    } else {
+      const newDm: Channel = {
+        id: `dm-${Date.now()}`,
+        name: user.name,
+        type: 'dm',
+        messages: [],
+        members: [currentUser, user]
+      };
+      setDms(prevDms => [...prevDms, newDm]);
+      setSelectedChannel(newDm);
+    }
+    setIsAddFriendDialogOpen(false);
+  }
 
   const allChannels = [...channels, ...dms];
   const currentMessages = allChannels.find(ch => ch.id === selectedChannel.id)?.messages || [];
 
   return (
+    <>
     <SidebarProvider defaultOpen>
       <Sidebar>
         <SidebarHeader>
@@ -94,6 +116,11 @@ export function ChatLayout() {
           </SidebarGroup>
           <SidebarGroup>
             <SidebarGroupLabel>Direct Messages</SidebarGroupLabel>
+            <SidebarGroupAction asChild>
+                <button onClick={() => setIsAddFriendDialogOpen(true)}>
+                    <UserPlus />
+                </button>
+            </SidebarGroupAction>
             <SidebarMenu>
               {dms.map((dm) => (
                 <SidebarMenuItem key={dm.id}>
@@ -141,5 +168,13 @@ export function ChatLayout() {
         )}
       </SidebarInset>
     </SidebarProvider>
+    <AddFriendDialog 
+        open={isAddFriendDialogOpen} 
+        onOpenChange={setIsAddFriendDialogOpen}
+        currentUser={currentUser}
+        onAddFriend={handleAddFriend}
+        existingDms={dms}
+    />
+    </>
   );
 }
