@@ -18,7 +18,7 @@ export function Message({ message, isCurrentUser, isFirstInGroup }: MessageProps
       className={cn(
         "flex items-start gap-3",
         isCurrentUser && "flex-row-reverse",
-        !isFirstInGroup && "ml-11"
+        !isFirstInGroup && (isCurrentUser ? "mr-11" : "ml-11")
       )}
     >
       {isFirstInGroup && (
@@ -27,7 +27,7 @@ export function Message({ message, isCurrentUser, isFirstInGroup }: MessageProps
            <AvatarImage src={`https://i.pravatar.cc/40?u=${author.id}`} alt={author.name} data-ai-hint="avatar" />
            <AvatarFallback>{author.name.charAt(0)}</AvatarFallback>
          </Avatar>
-         {author.online && <div className={cn("absolute bottom-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2", isCurrentUser ? "left-0 border-background" : "right-0 border-background")} />}
+         {author.online && <div className={cn("absolute bottom-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2", isCurrentUser ? "left-0 border-card" : "right-0 border-card")} />}
        </div>
       )}
       <div className={cn("flex flex-col gap-1", isCurrentUser ? 'items-end' : 'items-start')}>
@@ -41,8 +41,8 @@ export function Message({ message, isCurrentUser, isFirstInGroup }: MessageProps
           className={cn(
             "p-3 rounded-lg max-w-md lg:max-w-lg",
             isCurrentUser
-              ? "bg-primary rounded-br-none"
-              : "bg-muted rounded-bl-none"
+              ? "bg-primary text-primary-foreground rounded-br-none"
+              : "bg-secondary rounded-bl-none"
           )}
         >
           <p className="text-sm" dangerouslySetInnerHTML={{__html: parseMarkdownToHTML(content)}}></p>

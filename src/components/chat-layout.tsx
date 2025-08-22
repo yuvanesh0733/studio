@@ -69,8 +69,8 @@ export function ChatLayout() {
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
-            <div className="flex items-center justify-center size-8 rounded-lg bg-primary">
-              <MessageCircle className="size-5 text-primary-foreground" />
+            <div className="flex items-center justify-center size-8 rounded-lg bg-primary text-primary-foreground">
+              <MessageCircle className="size-5" />
             </div>
             <span className="text-lg font-semibold">Doodle</span>
           </div>
@@ -110,7 +110,7 @@ export function ChatLayout() {
                         />
                         <AvatarFallback>{dm.name.charAt(0)}</AvatarFallback>
                       </Avatar>
-                       {dm.members?.[1].online && <div className="absolute bottom-0 right-0 w-2 h-2 bg-green-500 rounded-full border-2 border-sidebar-background" />}
+                       {dm.members?.[1].online && <div className="absolute bottom-0 right-0 w-2 h-2 bg-green-500 rounded-full border-2 border-background" />}
                     </div>
                     <span>{dm.name}</span>
                   </SidebarMenuButton>
