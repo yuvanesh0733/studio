@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Card,
   CardContent,
@@ -17,6 +18,12 @@ type AuthFormType = "login" | "signin";
 
 export function AuthForm({ type }: { type: AuthFormType }) {
   const isLogin = type === "login";
+  const router = useRouter();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    router.push("/chat");
+  };
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">
@@ -32,32 +39,34 @@ export function AuthForm({ type }: { type: AuthFormType }) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4">
-            {!isLogin && (
+          <form onSubmit={handleSubmit}>
+            <div className="grid gap-4">
+              {!isLogin && (
+                <div className="grid gap-2">
+                  <Label htmlFor="first-name">First name</Label>
+                  <Input id="first-name" placeholder="Max" required />
+                </div>
+              )}
               <div className="grid gap-2">
-                <Label htmlFor="first-name">First name</Label>
-                <Input id="first-name" placeholder="Max" required />
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="m@example.com"
+                  required
+                />
               </div>
-            )}
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="m@example.com"
-                required
-              />
-            </div>
-            <div className="grid gap-2">
-              <div className="flex items-center">
-                <Label htmlFor="password">Password</Label>
+              <div className="grid gap-2">
+                <div className="flex items-center">
+                  <Label htmlFor="password">Password</Label>
+                </div>
+                <Input id="password" type="password" required />
               </div>
-              <Input id="password" type="password" required />
+              <Button type="submit" className="w-full">
+                {isLogin ? "Login" : "Create an account"}
+              </Button>
             </div>
-            <Button type="submit" className="w-full">
-              {isLogin ? "Login" : "Create an account"}
-            </Button>
-          </div>
+          </form>
           <div className="mt-4 text-center text-sm">
             {isLogin ? "Don't have an account? " : "Already have an account? "}
             <Link href={isLogin ? "/signin" : "/"} className="underline">
