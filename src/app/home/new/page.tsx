@@ -8,6 +8,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { MainLayout } from '@/components/main-layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { posts, users } from '@/lib/data';
+import type { Post } from '@/types';
 
 export default function NewPostPage() {
   const router = useRouter();
@@ -16,9 +18,23 @@ export default function NewPostPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, you'd save this to a database
-    console.log({ title, content });
-    router.push('/home');
+    
+    if (title.trim() && content.trim()) {
+      const newPost: Post = {
+        id: `post-${Date.now()}`,
+        author: users[0], // Assume current user is Alice
+        title: title.trim(),
+        content: content.trim(),
+        timestamp: 'Just now',
+        likes: 0,
+        comments: [],
+      };
+
+      // Add the new post to the beginning of the array
+      posts.unshift(newPost);
+      
+      router.push('/home');
+    }
   };
 
   return (
