@@ -9,7 +9,6 @@ import {
   Sidebar,
   SidebarHeader,
   SidebarContent,
-  SidebarInset,
   SidebarGroup,
   SidebarGroupLabel,
   SidebarMenu,
@@ -20,7 +19,7 @@ import {
 } from "@/components/ui/sidebar";
 import { channels as initialChannels, dms as initialDms, users } from "@/lib/data";
 import type { Channel, User } from "@/types";
-import { MessageCircle, Hash, UserPlus, Sun, Moon, Home as HomeIcon } from "lucide-react";
+import { MessageCircle, Hash, UserPlus, Sun, Moon, Home as HomeIcon, Settings } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
 import { AddFriendDialog } from "./add-friend-dialog";
 import { Button } from "./ui/button";
@@ -32,9 +31,23 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = React.useState('light');
   const pathname = usePathname();
 
+  React.useEffect(() => {
+    const root = window.document.documentElement;
+    const storedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(storedTheme);
+    root.classList.toggle('dark', storedTheme === 'dark');
+
+    const primaryColor = localStorage.getItem('theme-primary-color');
+    if (primaryColor) {
+        root.style.setProperty('--primary', primaryColor);
+    }
+
+  }, []);
+
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
     document.documentElement.classList.toggle('dark', newTheme === 'dark');
   };
 
@@ -87,6 +100,14 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                         <Link href="/chat">
                              <MessageCircle className="size-4" />
                             <span>Chat</span>
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                    <SidebarMenuButton asChild isActive={pathname.startsWith('/settings')}>
+                        <Link href="/settings">
+                             <Settings className="size-4" />
+                            <span>Settings</span>
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>

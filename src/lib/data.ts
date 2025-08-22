@@ -1,5 +1,5 @@
 
-import type { User, Channel, Message, Post } from '@/types';
+import type { User, Channel, Message, Post, Comment } from '@/types';
 
 export const users: User[] = [
   { id: 'user-1', name: 'Alice', avatar: '/avatars/01.png', online: true },
@@ -31,7 +31,13 @@ export const dms: Channel[] = [
   { id: 'dm-2', name: 'Charlie', type: 'dm', messages: [], members: [users[0], users[2]] },
 ];
 
-export const posts: Post[] = [
+const comments: Comment[] = [
+    { id: 'comment-1', author: users[2], content: 'Sounds delicious! I\'ll have to try it.', timestamp: '1 day ago' },
+    { id: 'comment-2', author: users[4], content: 'I\'ve been there! Their cold brew is fantastic.', timestamp: '1 day ago' },
+    { id: 'comment-3', author: users[0], content: 'Good luck with the new project!', timestamp: '20 hours ago' },
+]
+
+export let posts: Post[] = [
     {
       id: 'post-1',
       author: users[1],
@@ -39,7 +45,7 @@ export const posts: Post[] = [
       content: 'It\'s called "The Daily Grind" and their lattes are out of this world. Highly recommend checking it out if you\'re in the area. Plus, they have free wifi and a great atmosphere for getting work done.',
       timestamp: '2 days ago',
       likes: 15,
-      comments: 3,
+      comments: [comments[0], comments[1]],
     },
     {
       id: 'post-2',
@@ -48,7 +54,7 @@ export const posts: Post[] = [
       content: 'I can\'t share too many details yet, but it involves machine learning and creative coding. I\'ll be posting updates here as I go. Wish me luck!',
       timestamp: '1 day ago',
       likes: 42,
-      comments: 12,
+      comments: [comments[2]],
     },
      {
       id: 'post-3',
@@ -57,6 +63,6 @@ export const posts: Post[] = [
       content: 'I\'m struggling to stay focused with all the distractions. What are your best tips and tricks for creating a productive work-from-home environment? Share your wisdom!',
       timestamp: '5 hours ago',
       likes: 28,
-      comments: 7,
+      comments: [],
     }
 ];

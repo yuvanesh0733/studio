@@ -16,11 +16,18 @@ export type Message = {
 };
 
 export type Channel = {
-  id: string;
+  id:string;
   name: string;
   type: 'channel' | 'dm';
   members?: User[];
   messages: Message[];
+};
+
+export type Comment = {
+  id: string;
+  author: User;
+  content: string;
+  timestamp: string;
 };
 
 export type Post = {
@@ -30,5 +37,5 @@ export type Post = {
   content: string;
   timestamp: string;
   likes: number;
-  comments: number;
+  comments: Comment[];
 }
