@@ -6,6 +6,13 @@ export type User = {
   online: boolean;
 };
 
+export type Attachment = {
+  name: string;
+  type: 'image' | 'file';
+  url: string;
+  size: string;
+};
+
 export type Message = {
   id: string;
   channelId: string;
@@ -13,6 +20,7 @@ export type Message = {
   content: string;
   timestamp: string;
   typing?: boolean;
+  attachment?: Attachment;
 };
 
 export type Channel = {

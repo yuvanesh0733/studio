@@ -3,7 +3,7 @@
 
 import * as React from "react";
 import { channels as initialChannels, dms as initialDms, users } from "@/lib/data";
-import type { Channel, Message, User } from "@/types";
+import type { Channel, Message, User, Attachment } from "@/types";
 import { ChatHeader } from "./chat-header";
 import { MessageList } from "./message-list";
 import { MessageInput } from "./message-input";
@@ -22,8 +22,9 @@ export function ChatLayout() {
 
   const currentUser = users[0];
 
-  const handleSendMessage = (content: string) => {
+  const handleSendMessage = (content: string, attachment?: Attachment) => {
     if (!selectedChannel) return;
+    if (!content.trim() && !attachment) return;
 
     const newMessage: Message = {
       id: `msg-${Date.now()}`,
@@ -34,6 +35,7 @@ export function ChatLayout() {
         hour: "2-digit",
         minute: "2-digit",
       }),
+      attachment,
     };
 
     const updateChannelMessages = (channelList: Channel[]) =>
